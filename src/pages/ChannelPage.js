@@ -21,7 +21,7 @@ const CHANNEL_CONFIG = {
   },
   foodpanda: {
     label: 'FoodPanda', icon: 'Foodpanda.svg', color: 'pink', hex: '#96588a',
-    colGross: 21, colCheckP: 15, colCheckS: 18, colCheckT: 19, colCheckU: 20, colDiscount: 28, colComm: 31, colTax: 26, colMarketing: 34, colAds: 33, colOthers: 29, colRefunds: 24, colDate: 8,
+    colGross: 21, colNet: 43, colCheckP: 15, colCheckS: 18, colCheckT: 19, colCheckU: 20, colDiscount: 28, colComm: 31, colTax: 26, colMarketing: 34, colAds: 33, colOthers: 29, colRefunds: 24, colDate: 8,
     fileGuideline: 'Panda filename usually has the format: orderDetails'
   },
   online: {
@@ -1783,7 +1783,7 @@ function calculateGrab(rows, cfg) {
 }
 
 function calculatePanda(rows, cfg) {
-  let gross = 0, disc = 0, comm = 0, tax = 0, marketing = 0, ads = 0, others = 0, refunds = 0, orders = 0;
+  let net = 0, gross = 0, disc = 0, comm = 0, tax = 0, marketing = 0, ads = 0, others = 0, refunds = 0, orders = 0;
   const hourlyNet = {};
 
   rows.forEach(row => {
@@ -1796,11 +1796,9 @@ function calculatePanda(rows, cfg) {
     const isCancelled = (pVal === '') && (sVal !== '' || tVal !== '' || uVal !== '');
 
     let g = cleanNumber(row[cfg.colGross]);
-    let rowGross = 0;
 
     // Nếu không hủy thì mới cộng vào Gross Sale
     if (!isCancelled && g !== 0) {
-      rowGross = g;
       gross += g;
       orders++;
     }
@@ -1824,8 +1822,10 @@ function calculatePanda(rows, cfg) {
     const rowRefund = cleanNumber(row[cfg.colRefunds]);
     refunds += rowRefund;
 
-    const rowTotalDed = rowDisc + rowComm + rowTax + rowMarketing + rowAds + rowOthers;
-    const rowNet = rowGross - rowTotalDed + rowRefund;
+    // Foodpanda payout already includes refunds and cancellation adjustments.
+    // Preserve zero and negative payouts instead of reconstructing them from gross.
+    const rowNet = cleanNumber(row[cfg.colNet]);
+    net += rowNet;
 
     const dateVal = row[cfg.colDate];
     const { hour } = standardizeDateWithHour(dateVal, 'foodpanda');
@@ -1850,7 +1850,7 @@ function calculatePanda(rows, cfg) {
   };
 
   return {
-    net: gross - totalDed + refunds,
+    net,
     gross,
     orders,
     totalDed,

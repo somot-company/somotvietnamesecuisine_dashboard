@@ -98,3 +98,30 @@ test('All Branches KiotViet import keeps each branch payment totals through grou
  assert.deepEqual(writes.get('daily_sales/dinein_PioneerCenter_2026-09-21').paymentMethods,{cash:100,bankCard:200,bankTransfer:300});
  assert.deepEqual(writes.get('daily_sales/dinein_UST_2026-09-21').paymentMethods,{cash:400,bankCard:500,bankTransfer:600});
 });
+
+test('Foodpanda uses payout including refunds, zero and negative values and saves it', async () => {
+  const { context, writes } = harness();
+  const cfg = vm.runInContext('CHANNEL_CONFIG.foodpanda', context);
+  const makeRow = (payout, delivered = true) => {
+    const row = [];
+    row[0] = 'So Mot Vietnamese Cuisine - Pioneer Center Supermarket';
+    row[8] = '2026-09-26 22:17'; row[7] = 'Cancelled';
+    row[15] = delivered ? '2026-09-26 23:17' : '';
+    row[18] = '2026-09-26 23:28'; row[21] = 414;
+    row[24] = 195.77; row[43] = payout;
+    return row;
+  };
+  for (const [payout, expected] of [[195.77, 195.77], [0, 0], [-12.5, -12.5], ['(12.50)', -12.5]]) {
+    const result = context.calculatePanda([makeRow(payout)], cfg);
+    assert.equal(result.net, expected);
+    assert.equal(result.hourlyNet['22'], expected);
+  }
+  const cancelled = context.calculatePanda([makeRow(174.63, false)], cfg);
+  assert.equal(cancelled.net, 174.63);
+  const rows = [[], [], makeRow(195.77), makeRow(174.63, false), makeRow(0), makeRow(-12.5)];
+  const results = context.groupDataByBranchAndDate(rows, 'foodpanda', cfg);
+  const result = results['Pioneer Center|||2026-09-26'];
+  assert.ok(Math.abs(result.net - 357.90) < 0.000001);
+  await context.saveToDatabase('foodpanda', 'All Branches', results);
+  assert.equal(writes.get('daily_sales/foodpanda_PioneerCenter_2026-09-26').financials.net, result.net);
+});
