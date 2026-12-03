@@ -1,4 +1,5 @@
 import { reconcileInstoreDeductions } from '../utils/pnlDeductions.js';
+import { normalizeAccountantPurpose } from '../utils/accountantPurpose.js';
 import { db } from '../firebase.js';
 import { collection, query, where, getDocs, orderBy, limit, doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 
@@ -607,7 +608,7 @@ async function loadAndRenderPNL(page, branchFilter, fromDate, toDate, allowedBra
       const b = e.branchId;
       if (!pnlMap[b]) return;
       const category = (e.category || '').toLowerCase().trim();
-      const purpose = (e.purpose || '').toLowerCase();
+      const purpose = normalizeAccountantPurpose(e.purpose);
       const amt = parseFloat(e.amount) || 0;
 
       // 1. Old pantry accountant logic

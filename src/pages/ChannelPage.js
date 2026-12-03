@@ -931,7 +931,7 @@ export function renderChannelPage(channelId, activeTab = 'history') {
         worksheet.getCell('B1').value = 'Orders';
         worksheet.getCell('C1').value = 'Gross Revenue';
         worksheet.getCell('D1').value = 'Total Deductions';
-        worksheet.getCell('E1').value = 'Net Revenue';
+        worksheet.getCell('E1').value = 'Net Settlement';
 
         // 4. Ghi Tiêu đề cho các cột phí động (Bắt đầu từ cột F - cột số 6)
         // Ptô màu tiêu đề cột động để dễ nhìn
@@ -2292,7 +2292,7 @@ function updateSummary(items, channelId, page) {
          <i data-lucide="banknote" class="w-24 h-24 text-slate-900 dark:text-white"></i>
       </div>
       <div class="relative z-10 flex flex-col h-full">
-        <p class="text-[10px] font-black text-slate-400 dark:text-white/70 uppercase tracking-widest mb-1">Net Revenue</p>
+        <p class="text-[10px] font-black text-slate-400 dark:text-white/70 uppercase tracking-widest mb-1">Net Settlement</p>
         <h3 id="summary-net" class="text-2xl font-black text-slate-900 dark:text-white tracking-tighter transition-all duration-300">${netVal}</h3>
         <p class="text-[9px] text-slate-400 dark:text-white/70 font-bold mt-2 uppercase tracking-widest">Total Earnings After Fees</p>
       </div>
@@ -2983,7 +2983,7 @@ function renderHistoryBranchPerformance(container, items) {
   }
   const money = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' });
   const ratio = row => row.gross > 0 ? `${(row.net / row.gross * 100).toFixed(1)}%` : '—';
-  container.innerHTML = `<header><h3>Branch Performance Table</h3><span>Net / Gross <strong>${ratio(total)}</strong></span></header><div class="history-branch-scroll"><table><thead><tr><th>Branch</th><th>Orders</th><th>Gross Sales</th><th>Deductions</th><th>Net Revenue</th><th>Avg. Order (Net)</th><th>Net / Gross</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>`;
+  container.innerHTML = `<header><h3>Branch Performance Table</h3><span>Settlement / Gross <strong>${ratio(total)}</strong></span></header><div class="history-branch-scroll"><table><thead><tr><th>Branch</th><th>Orders</th><th>Gross Sales</th><th>Deductions</th><th>Net Settlement</th><th>Avg. Order (Settlement)</th><th>Settlement / Gross</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>`;
   const appendRow = (parent, row) => {
     const tr = document.createElement('tr');
     const values = [row.branch, row.orders.toLocaleString('en-PH'), money.format(row.gross), money.format(-row.deductions), money.format(row.net), row.orders > 0 ? money.format(row.net / row.orders) : '—', ratio(row)];
@@ -3304,7 +3304,7 @@ function showDayDetail(item, channelLabel) {
             <p class="text-2xl font-black text-slate-900 dark:text-white tracking-tighter text-center">${fmt.format(item.financials.gross)}</p>
          </div>
          <div class="flex-1 pl-6 pr-6">
-            <p class="text-[9px] font-black text-slate-500 dark:text-white/40 uppercase tracking-[0.4em] mb-1 text-center">Net Revenue</p>
+            <p class="text-[9px] font-black text-slate-500 dark:text-white/40 uppercase tracking-[0.4em] mb-1 text-center">Net Settlement</p>
             <p class="text-2xl font-black text-emerald-500 dark:text-emerald-400 tracking-tighter text-center">${fmt.format(item.financials.net)}</p>
          </div>
       </div>

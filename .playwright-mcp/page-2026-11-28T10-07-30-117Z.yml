@@ -1,0 +1,28 @@
+- generic [ref=e2]:
+  - link "Skip to Content" [ref=e3] [cursor=pointer]:
+    - /url: "#wrap"
+  - main [ref=e4]:
+    - generic [ref=e5]:
+      - region "So Mot Workspace access" [ref=e6]:
+        - generic [ref=e7]:
+          - img "So Mot Vietnamese Cuisine" [ref=e8]
+          - heading "Welcome to So Mot Workspace!" [level=1] [ref=e9]:
+            - text: Welcome to
+            - generic "So Mot Workspace!" [ref=e10]: So Mot Workspace!|
+          - generic [ref=e11]:
+            - heading "A better start to every shift." [level=2] [ref=e12]
+            - button "Login" [ref=e13] [cursor=pointer]
+      - region "So Mot team illustration" [ref=e14]:
+        - img "Animated data analysis illustration" [ref=e16]
+        - generic:
+          - button "Back to welcome": ← Back to welcome
+          - generic:
+            - generic:
+              - generic:
+                - img "So Mot Vietnamese Cuisine"
+                - heading "Sign in to your workspace" [level=2]
+                - paragraph: Use your So Mot account to continue.
+              - text:  
+              - generic:
+                - link "Powered by Odoo":
+                  - /url: https://www.odoo.com?utm_source=db&utm_medium=auth

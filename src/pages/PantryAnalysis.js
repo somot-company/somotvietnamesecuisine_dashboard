@@ -1,4 +1,5 @@
 import { db } from '../firebase.js';
+import { normalizeAccountantPurpose } from '../utils/accountantPurpose.js';
 import { collection, query, where, getDocs } from 'firebase/firestore';
 import { Chart, registerables } from 'chart.js';
 
@@ -703,7 +704,7 @@ async function loadData(branch, fromDate, toDate, force = false, allowedBranches
       let cleaningMaterialsValue = 0;
 
       expenses.forEach(e => {
-        const p = (e.purpose || '').trim().toLowerCase();
+        const p = normalizeAccountantPurpose(e.purpose);
         const amt = parseFloat(e.amount) || 0;
 
         if (p.includes('cleaning materials')) {

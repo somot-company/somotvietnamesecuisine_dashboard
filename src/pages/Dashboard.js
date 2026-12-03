@@ -257,7 +257,7 @@ export function renderDashboard(user) {
     
     <div class="dashboard-summary-grid relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
       
-      <!-- Primary Section: Net Revenue -->
+      <!-- Primary Section: Net Settlement -->
       <div class="dashboard-net-card relative min-w-0 flex flex-col justify-between bg-white/40 dark:bg-[#141414]/60 rounded-[2rem] p-6 shadow-xl border-t border-white/60 dark:border-white/10 overflow-hidden">
         <svg class="dashboard-revenue-sparkline" viewBox="0 0 800 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
         <div class="flex items-center justify-between mb-4">
@@ -265,7 +265,7 @@ export function renderDashboard(user) {
             <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-orange-500/20">
               <i data-lucide="zap" class="w-4 h-4"></i>
             </div>
-            <p class="text-slate-500 dark:text-white/60 text-[9px] font-black uppercase tracking-[0.2em]">Net Revenue</p>
+            <p class="text-slate-500 dark:text-white/60 text-[9px] font-black uppercase tracking-[0.2em]">Net Settlement</p>
           </div>
           <div id="hero-net-trend-text" class="text-[9px] font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white">0% ▲</div>
         </div>
@@ -428,7 +428,7 @@ export function renderDashboard(user) {
       <div class="bg-white/40 dark:bg-[#141414]/60 backdrop-blur-3xl rounded-[2.5rem] p-7 shadow-xl dark:shadow-2xl border-t border-white/60 dark:border-white/10 lg:col-span-2 transition-all">
         <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
           <div>
-            <p class="font-black text-slate-800 dark:text-white/80 text-sm font-nunito uppercase tracking-widest">Net Revenue Trend</p>
+            <p class="font-black text-slate-800 dark:text-white/80 text-sm font-nunito uppercase tracking-widest">Net Settlement Trend</p>
             <p class="text-[10px] text-slate-400 dark:text-white/30 mt-1 font-nunito font-bold uppercase tracking-tight">Daily breakdown across all channels</p>
           </div>
           <!-- Trend Date Range Filter -->
@@ -477,7 +477,7 @@ export function renderDashboard(user) {
     <div class="card-stagger bg-white/40 dark:bg-[#141414]/60 backdrop-blur-3xl rounded-[2.5rem] p-7 shadow-xl dark:shadow-2xl border-t border-white/60 dark:border-white/10 transition-all mt-6" style="animation-delay: 1.0s">
       <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
         <div>
-          <p class="font-black text-slate-800 dark:text-white/80 text-sm font-nunito uppercase tracking-widest">Hourly Net Revenue</p>
+          <p class="font-black text-slate-800 dark:text-white/80 text-sm font-nunito uppercase tracking-widest">Hourly Net Settlement</p>
           <p class="text-[10px] text-slate-400 dark:text-white/30 mt-1 font-nunito font-bold uppercase tracking-tight">Hourly distribution for Dine In, Grab, and Food Panda</p>
         </div>
         <!-- Hourly Date Range Filter -->
