@@ -1579,6 +1579,9 @@ function calculateGrab(rows, cfg) {
   let totalCredits = 0;
   let netAdjustment = 0;
   let otherPayoutImpact = 0;
+  let adjustmentDebits = 0;
+  let otherCredits = 0;
+  let otherDebits = 0;
 
   const campaignMap = {}; // campaignGroup -> { campaignGroup, entryCount, spendExVAT, vat, totalCostInclVAT }
   const adjustmentDetails = [];
@@ -1655,6 +1658,7 @@ function calculateGrab(rows, cfg) {
       campaignMap[campName].totalCostInclVAT += absCost;
     } else if (isAdjustment) {
       if (aVal < 0) {
+        adjustmentDebits += Math.abs(aVal);
         totalDeductions += Math.abs(aVal);
       } else {
         totalCredits += aVal;
@@ -1680,8 +1684,10 @@ function calculateGrab(rows, cfg) {
     } else {
       otherPayoutImpact += aVal;
       if (aVal > 0) {
+        otherCredits += aVal;
         gross += aVal;
       } else {
+        otherDebits += Math.abs(aVal);
         totalDeductions += Math.abs(aVal);
         const reasonGroup = classifyGrabReasonGroup(cat, detailBM, descBK);
         adjustmentDetails.push({
@@ -1702,15 +1708,16 @@ function calculateGrab(rows, cfg) {
   const merchantPromo = merchantProdDisc + merchantDelivDisc;
   const commissionAndSuccessFees = comm + marketing + orderComm;
 
-  const deliveryOrderGross = gross - dineOutPromo - (netAdjustment > 0 ? netAdjustment : 0) - (otherPayoutImpact > 0 ? otherPayoutImpact : 0);
+  // Gross already contains every positive adjustment, even when debits make the net negative.
+  const deliveryOrderGross = gross - dineOutPromo - totalCredits - otherCredits;
   const calculatedOrderPayout = deliveryOrderGross - merchantPromo - commissionAndSuccessFees;
 
-  const calculatedNetPayout = gross - merchantPromo - commissionAndSuccessFees - adsInclVAT + (netAdjustment < 0 ? netAdjustment : 0) + (otherPayoutImpact < 0 ? otherPayoutImpact : 0);
+  const calculatedNetPayout = calculatedOrderPayout - adsInclVAT + netAdjustment + dineOutPromo + otherPayoutImpact;
   const difference = Math.round((calculatedNetPayout - net) * 100) / 100;
 
   const campaignSummaries = Object.values(campaignMap);
 
-  const totalDed = merchantPromo + commissionAndSuccessFees + adsInclVAT + Math.abs(netAdjustment < 0 ? netAdjustment : 0);
+  const totalDed = merchantPromo + commissionAndSuccessFees + adsInclVAT + adjustmentDebits + otherDebits;
 
   const breakdown = {
     deductions: {
@@ -1724,13 +1731,13 @@ function calculateGrab(rows, cfg) {
       adsFee: adsInclVAT,
       adsExVAT: adsExVAT,
       adVAT: adVAT,
-      adjustmentFee: Math.abs(netAdjustment < 0 ? netAdjustment : 0),
-      otherBaFees: Math.abs(otherPayoutImpact < 0 ? otherPayoutImpact : 0)
+      adjustmentFee: adjustmentDebits,
+      otherBaFees: otherDebits
     },
     incomes: {
-      adjustmentCredits: netAdjustment > 0 ? netAdjustment : 0,
+      adjustmentCredits: totalCredits,
       dineOutPayout: dineOutPromo > 0 ? dineOutPromo : 0,
-      otherIncomes: otherPayoutImpact > 0 ? otherPayoutImpact : 0
+      otherIncomes: otherCredits
     }
   };
 
